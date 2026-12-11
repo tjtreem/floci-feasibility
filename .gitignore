@@ -1,0 +1,23 @@
+# Terraform provider binaries and working directory
+.terraform/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+
+# Saved execution plans
+*.tfplan
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Variable files potentially containing sensitive values
+*.tfvars
+*.tfvars.json
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
