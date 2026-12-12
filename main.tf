@@ -23,6 +23,46 @@ provider "aws" {
   }
 }
 
-resource "aws_s3_bucket" "feasibility" {
-  bucket = "floci-terraform-feasibility"
+resource "aws_s3_bucket" "agc-logging-storage-001" {
+  bucket = "agc-logging-storage-001"
+}
+
+resource "aws_s3_bucket" "agc-logging-storage-002" {
+  bucket = "agc-logging-storage-002"
+}
+
+resource "aws_s3_object" "agc-logging-storage-001-backups" {
+  bucket  = aws_s3_bucket.agc-logging-storage-001.id
+  key     = "backups/"
+  content = ""
+}
+
+resource "aws_s3_object" "agc-logging-storage-002-backups" {
+  bucket  = aws_s3_bucket.agc-logging-storage-002.id
+  key     = "backups/"
+  content = ""
+}
+
+resource "aws_s3_object" "agc-logging-storage-001-archives" {
+  bucket  = aws_s3_bucket.agc-logging-storage-001.id
+  key     = "archives/"
+  content = ""
+}
+
+resource "aws_s3_object" "agc-logging-storage-002-archives" {
+  bucket  = aws_s3_bucket.agc-logging-storage-002.id
+  key     = "archives/"
+  content = ""
+}
+
+resource "aws_s3_object" "agc-logging-storage-001-validations" {
+  bucket  = aws_s3_bucket.agc-logging-storage-001.id
+  key     = "validations/"
+  content = ""
+}
+
+resource "aws_s3_object" "agc-logging-storage-002-validations" {
+  bucket  = aws_s3_bucket.agc-logging-storage-002.id
+  key     = "validations/"
+  content = ""
 }

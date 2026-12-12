@@ -82,6 +82,95 @@ Resource creation completed in approximately one second.
 
 All resources provisioned during this experiment were removed and their removal independently verified.
 
+### 5. Terraform Multi-Resource S3 Provisioning and Dependency Management
+
+**Result: PASS — December 12, 2026**
+
+#### Objective
+
+Evaluate Terraform's ability to provision and manage multiple interdependent S3 resources against Floci using infrastructure requirements derived from the AGC Deployment Platform logging subsystem.
+
+Architectural requirements are documented in [Logging Storage Architecture](docs/logging-storage-architecture.md).
+
+#### Provisioned Infrastructure
+
+| Bucket | Object keys |
+|---|---|
+| `agc-logging-storage-001` | `archives/`, `backups/`, `validations/` |
+| `agc-logging-storage-002` | `archives/`, `backups/`, `validations/` |
+
+Total managed resources: eight.
+
+All six S3 objects were provisioned as zero-byte prefix markers.
+
+#### Acceptance Test Results
+
+| Test | Expected result | Result |
+|---|---|---|
+| Configuration validation | Valid configuration | PASS |
+| Execution planning | Eight additions, no changes or destructions | PASS |
+| Infrastructure provisioning | Eight resources created | PASS |
+| Independent infrastructure verification | Two buckets and six zero-byte objects | PASS |
+| Terraform state verification | Eight managed resource addresses | PASS |
+| Idempotency verification | No infrastructure changes required | PASS |
+| Infrastructure destruction | Eight resources destroyed | PASS |
+| Independent destruction verification | No remaining buckets | PASS |
+| Final Terraform state verification | No remaining managed resources | PASS |
+
+All nine acceptance criteria were satisfied.
+
+#### Dependency Management
+
+Terraform successfully resolved implicit resource dependencies through references to bucket identifiers.
+
+Observed behavior:
+
+- Both S3 buckets were provisioned before their associated objects.
+- Independent resources were processed concurrently.
+- All six objects were destroyed before either bucket was destroyed.
+- No explicit dependency declarations were required.
+
+#### Controlled Execution Planning
+
+Saved execution plans were adopted for both provisioning and destruction.
+
+Provisioning:
+
+```bash
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+Destruction:
+
+```bash
+terraform plan -destroy -out=destroy.tfplan
+terraform apply destroy.tfplan
+```
+
+Execution plans were reviewed before authorization and application.
+
+Saved plans establish consistency between reviewed infrastructure changes and authorized execution. They do not provide transactional rollback or guarantee successful execution.
+
+Saved execution plans must not be committed to version control.
+
+#### Findings
+
+- Floci successfully supported the complete lifecycle of multiple interdependent S3 resources managed by Terraform.
+- Terraform correctly resolved resource dependencies during provisioning and destruction.
+- Independent AWS CLI verification confirmed the expected infrastructure and zero-byte object sizes.
+- Terraform configuration, recorded resource inventory, and actual infrastructure demonstrated consistency.
+- Subsequent planning confirmed idempotency.
+- All provisioned resources were removed, and final Terraform state contained no managed resources.
+
+#### Scope Limitations
+
+This experiment validates infrastructure provisioning and lifecycle management only.
+
+Active-active writes, synchronization, redundancy across independent failure domains, integrity reconciliation, automated recovery, access control, and production operational restrictions remain unimplemented and untested.
+
+Successful provisioning does not establish production readiness or complete AWS compatibility.
+
 ## Remaining Feasibility Tests
 
 - Terraform remote state backend compatibility.
